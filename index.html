@@ -1,7 +1,98 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>...</title></head>
-<body style="background:#000; color:#fff; font-family:monospace; text-align:center; padding-top:20%;">
-  <p>74111110101115812624</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>...</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #e5e5e5;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      text-align: center;
+      width: 90%;
+      max-width: 480px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 16px;
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #444444;
+      font-family: inherit;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 12px;
+      padding: 8px 20px;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #777777;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+    #error {
+      color: #888888;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+    #unlocked {
+      display: none;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="gate">
+      <div>IDENTIFY</div>
+      <input type="text" id="keyInput" autocomplete="off" spellcheck="false" placeholder="...">
+      <br>
+      <button onclick="verify()">ENTER</button>
+      <div id="error"></div>
+    </div>
+
+    <div id="unlocked">
+      <!-- 輸入正確後顯示的下一關內容放在這裡 -->
+      <p>ACCESS GRANTED.</p>
+      <p>...</p>
+    </div>
+  </div>
+
+  <script>
+    const expectedKey = "NzQxMTExMTAxMDExMTU4MTI2MjQ=.com";
+
+    function verify() {
+      const val = document.getElementById("keyInput").value.trim();
+      const err = document.getElementById("error");
+      if (val === expectedKey) {
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("unlocked").style.display = "block";
+      } else {
+        err.textContent = "INVALID.";
+      }
+    }
+
+    document.getElementById("keyInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        verify();
+      }
+    });
+  </script>
 </body>
 </html>
